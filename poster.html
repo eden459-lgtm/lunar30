@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LUNAR 30 — Animated Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+<style>
+  :root{
+    --orange:#FF5A1F; --magenta:#FF2BD6; --blue:#2E6BFF; --cyan:#16E0E0;
+    --txt:#F5F5F7; --muted:#9a9aa6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:#050507;font-family:"Inter",sans-serif;color:var(--txt);padding:18px;
+  }
+  /* poster: fixed A-ratio, scales to viewport; container units drive everything inside */
+  .poster{
+    position:relative;container-type:size;
+    width:min(94vw, 66vh);aspect-ratio:1080/1527;
+    background:radial-gradient(120% 80% at 50% 32%, #12182e 0%, #0a0d18 42%, #050506 100%);
+    border:1px solid rgba(245,245,247,.10);border-radius:6px;overflow:hidden;
+    box-shadow:0 30px 90px rgba(0,0,0,.6);
+  }
+  #pc{position:absolute;inset:0;z-index:1}
+  .grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .scrim{position:absolute;inset:0;z-index:3;pointer-events:none;
+    background:linear-gradient(180deg, rgba(5,5,7,.35) 0%, rgba(5,5,7,0) 18%, rgba(5,5,7,0) 52%, rgba(5,6,12,.82) 78%, rgba(5,5,7,.96) 100%);}
+  .content{position:absolute;inset:0;z-index:4;padding:6cqh 6.5cqw}
+
+  /* top kicker */
+  .kicker{position:absolute;top:5.5cqh;left:6.5cqw;right:6.5cqw;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:"Space Grotesk",sans-serif;font-size:2.7cqw;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+  .kicker .pip{display:inline-flex;align-items:center;gap:1.6cqw}
+  .kicker .dot{width:1.4cqw;height:1.4cqw;border-radius:50%;background:linear-gradient(90deg,var(--orange),var(--magenta))}
+
+  /* title block over the burst */
+  .title-wrap{position:absolute;top:39cqh;left:0;right:0;text-align:center}
+  .title{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20cqw;line-height:.9;letter-spacing:-.01em;color:#fff;
+    text-shadow:-0.32cqw 0 var(--cyan), 0.32cqw 0 var(--magenta), 0.64cqw 0 rgba(46,107,255,.5), 0 0 14cqw rgba(255,90,31,.22);
+    animation:titleGlitch 5.5s steps(1) infinite;}
+  @keyframes titleGlitch{
+    0%,90%,100%{text-shadow:-0.32cqw 0 var(--cyan),0.32cqw 0 var(--magenta),0.64cqw 0 rgba(46,107,255,.5),0 0 14cqw rgba(255,90,31,.22);transform:translateX(0)}
+    92%{text-shadow:-0.8cqw 0 var(--magenta),0.8cqw 0 var(--cyan),0 0 14cqw rgba(255,90,31,.3);transform:translateX(0.3cqw)}
+    94%{text-shadow:0.7cqw 0 var(--orange),-0.7cqw 0 var(--blue);transform:translateX(-0.4cqw)}
+    96%{text-shadow:-0.9cqw 0 var(--cyan),0.9cqw 0 var(--magenta);transform:translateX(0.2cqw)}
+  }
+  .tagline{margin-top:2.6cqh;font-size:3.2cqw;font-weight:300;color:#d8d8e2;letter-spacing:.02em;
+    max-width:78cqw;margin-inline:auto;line-height:1.45}
+  .tagline b{color:var(--txt);font-weight:700}
+
+  /* bottom block */
+  .bottom{position:absolute;left:6.5cqw;right:6.5cqw;bottom:5.5cqh}
+  .lineup{text-align:center;font-family:"Space Grotesk",sans-serif;font-weight:700;
+    font-size:3.5cqw;line-height:1.5;letter-spacing:.02em;color:#ececf2;
+    padding-bottom:3.2cqh;margin-bottom:3.2cqh;border-bottom:1px solid rgba(245,245,247,.14)}
+  .lineup .sep{color:var(--orange);padding:0 1.4cqw}
+  .meta{display:flex;justify-content:space-between;gap:3cqw;font-size:2.7cqw}
+  .meta .col .h{font-family:"Space Grotesk",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-size:2.3cqw;margin-bottom:.8cqh}
+  .meta .col .v{color:#d6d6de;font-weight:500;line-height:1.4}
+  .meta .col.right{text-align:right}
+  .foot{margin-top:3.2cqh;display:flex;justify-content:space-between;align-items:center;
+    font-family:"Space Grotesk",sans-serif;font-size:2.5cqw;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .foot .brandline{display:inline-flex;align-items:center;gap:1.6cqw}
+  .foot .dot{width:1.3cqw;height:1.3cqw;border-radius:50%;background:linear-gradient(90deg,var(--orange),var(--magenta))}
+</style>
+</head>
+<body>
+  <div class="poster" id="poster">
+    <div id="pc"></div>
+    <div class="grain"></div>
+    <div class="scrim"></div>
+
+    <div class="content">
+      <div class="kicker">
+        <span class="pip"><span class="dot"></span>Festival of the Future</span>
+        <span>Nov 12–14 · 2031</span>
+      </div>
+
+      <div class="title-wrap">
+        <div class="title">LUNAR&nbsp;30</div>
+        <div class="tagline">Three days where the desert <b>wears the face of the moon</b>. Noise, generative light &amp; a deconstructed cosmos.</div>
+      </div>
+
+      <div class="bottom">
+        <div class="lineup">
+          Noa Reckel<span class="sep">·</span>Daniel Vacuum<span class="sep">·</span>Studio Halo<br>
+          Maya Zhitomir<span class="sep">·</span>Omer Kesem<span class="sep">·</span>THE ECHOES
+        </div>
+        <div class="meta">
+          <div class="col">
+            <div class="h">Location</div>
+            <div class="v">Ramon Crater · Negev<br>Gates 18:00 · 18+</div>
+          </div>
+          <div class="col right">
+            <div class="h">Tickets</div>
+            <div class="v">3-day · day pass · night camping<br>lunar30.fest</div>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="brandline"><span class="dot"></span>LUNAR 30</span>
+          <span>@lunar30</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ===== animated cosmic background: starfield + bass-reactive radial burst ===== */
+const sketch = (p) => {
+  let host,w,h,fans=[],stars=[],beatT=0,env=0,env2=0,rot=0,clickE=0;
+  const PAL=[[52,10,20],[140,24,30],[206,58,30],[240,116,38],[250,182,66],[252,228,150]];
+  function pal(t){ t=Math.max(0,Math.min(1,t)); const x=t*(PAL.length-1),i=Math.floor(x),f=x-i,a=PAL[i],b=PAL[Math.min(i+1,PAL.length-1)];
+    return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]; }
+  function build(){
+    p.randomSeed(11);
+    fans=[]; for(let i=0;i<24;i++) fans.push({
+      ca:Math.PI*0.5 + p.random(-Math.PI,Math.PI), halfW:p.random(0.16,0.62),
+      rMax:p.random(0.34,1.0), rMin:p.random(0.03,0.12), rings:Math.floor(p.random(16,36)),
+      shift:p.random(-0.14,0.12), pink:p.random()<0.18, spikes:Math.floor(p.random(2,9)),
+      react:0.5+0.6*p.random(), sd:p.random(1000)
+    });
+    fans.sort((a,b)=>b.rMax-a.rMax);
+    stars=[]; for(let i=0;i<150;i++) stars.push({x:p.random(w),y:p.random(h),r:p.random(0.4,1.7),tw:p.random(Math.PI*2),sp:p.random(0.02,0.06)});
+  }
+  function size(){ w=host.offsetWidth||w; h=host.offsetHeight||h; if(p.width!==w||p.height!==h) p.resizeCanvas(w,h); }
+  p.setup=()=>{
+    host=document.getElementById("pc");
+    w=host.offsetWidth;h=host.offsetHeight;p.pixelDensity(Math.min(window.devicePixelRatio||1,2));
+    p.createCanvas(w,h).parent(host); p.strokeCap(p.PROJECT); build(); p.frameRate(45);
+    // each click/tap punches a beat — the burst reacts to the mouse
+    const kick=()=>{ clickE=1.25; };
+    window.addEventListener("pointerdown", kick);
+  };
+  p.draw=()=>{
+    p.clear();
+    const ctx=p.drawingContext;
+    const cx=w*0.5, cy=h*0.37, baseR=w*0.42;
+
+    // starfield (twinkling) — the "space"
+    p.noStroke();
+    for(const s of stars){ s.tw+=s.sp; const a=120+110*Math.sin(s.tw); p.fill(225,228,242,Math.max(0,a)); p.circle(s.x,s.y,s.r); }
+
+    // no auto pulse — it just rotates; a mouse click punches a beat
+    clickE*=0.9;
+    const bass=Math.min(1.4, clickE);
+    rot+=0.0028+bass*0.012;
+
+    ctx.save(); ctx.globalCompositeOperation="lighter"; p.noFill();
+    for(const f of fans){
+      const grow=1+bass*0.16*f.react;
+      const rmax=f.rMax*baseR*grow, rmin=f.rMin*baseR;
+      const a0=f.ca-f.halfW+rot, a1=f.ca+f.halfW+rot;
+      for(let k=0;k<f.rings;k++){
+        const r=rmin+(k/f.rings)*(rmax-rmin), tc=Math.min(1,r/baseR);
+        let c=pal(Math.min(1,Math.max(0,tc+f.shift)));
+        if(f.pink) c=[(c[0]+232)/2,(c[1]+70)/2,(c[2]+150)/2];
+        p.stroke(c[0],c[1],c[2],55+155*tc);
+        p.strokeWeight(r>baseR*0.5?1.6:1.1);
+        ctx.setLineDash([Math.max(2,r*0.05),Math.max(2,r*0.04)]);
+        p.arc(cx,cy,r*2,r*2,a0,a1,p.OPEN);
+      }
+      ctx.setLineDash([]);
+      for(let s=0;s<f.spikes;s++){
+        const ang=a0+(s+0.5)/f.spikes*(a1-a0);
+        const ex=rmax+baseR*(0.04+0.14*bass)*f.react*(0.4+p.noise(s*0.7+f.sd));
+        const cc=pal(0.95); p.stroke(cc[0],cc[1],cc[2],150); p.strokeWeight(1.1);
+        p.line(cx+Math.cos(ang)*rmax,cy+Math.sin(ang)*rmax,cx+Math.cos(ang)*ex,cy+Math.sin(ang)*ex);
+      }
+    }
+    ctx.setLineDash([]);
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,baseR*0.18);
+    g.addColorStop(0,`rgba(255,236,198,${0.55+0.4*bass})`); g.addColorStop(1,"rgba(255,200,120,0)");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,baseR*0.18,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  };
+  p.windowResized=()=>{ size(); build(); };
+};
+new p5(sketch);
+</script>
+</body>
+</html>

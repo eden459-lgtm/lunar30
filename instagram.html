@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LUNAR 30 — Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#000;--panel:#0b0b0d;--txt:#f5f5f7;--muted:#9a9aa2;--line:#1f1f24;
+    --orange:#FF5A1F;--magenta:#FF2BD6;--blue:#2E6BFF;--cyan:#16E0E0;
+    --grad:linear-gradient(90deg,#FF5A1F,#FF2BD6 55%,#2E6BFF);}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#111;display:flex;justify-content:center;font-family:"Inter",sans-serif}
+  .phone{width:460px;background:var(--bg);color:var(--txt);overflow:hidden}
+
+  /* top bar */
+  .tbar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px}
+  .tbar .handle{display:flex;align-items:center;gap:7px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
+  .tbar .handle .verified{width:18px;height:18px;border-radius:50%;background:var(--grad);color:#000;
+    font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .tbar .ic{display:flex;gap:20px;font-size:23px;color:var(--txt)}
+  .tbar .ic .badge{position:relative}
+  .tbar .ic .badge::after{content:"";position:absolute;top:-1px;right:-2px;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+
+  /* profile head */
+  .head{display:flex;align-items:center;gap:26px;padding:6px 20px 0}
+  .ring{width:96px;height:96px;border-radius:50%;padding:3px;background:var(--grad);flex:none}
+  .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #000;background:#000}
+  .stats{display:flex;flex:1;justify-content:space-around;text-align:center}
+  .stats b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px}
+  .stats span{font-size:13px;color:var(--muted)}
+
+  .bio{padding:14px 20px 0;font-size:14px;line-height:1.5}
+  .bio .name{font-weight:700;font-family:"Space Grotesk",sans-serif;font-size:15px;margin-bottom:2px}
+  .bio .cat{color:var(--muted);font-size:13px;margin-bottom:6px}
+  .bio .link{color:#7aa7ff;font-weight:500}
+
+  .btns{display:flex;gap:8px;padding:16px 20px 4px}
+  .btns a{flex:1;text-align:center;padding:9px 0;border-radius:9px;font-weight:600;font-size:14px}
+  .btns .follow{background:var(--grad);color:#000}
+  .btns .msg{background:#1c1c20;color:var(--txt)}
+  .btns .more{flex:0 0 42px;background:#1c1c20;color:var(--txt)}
+
+  /* highlights */
+  .hl{display:flex;gap:20px;padding:20px 20px 16px;overflow:hidden}
+  .hl .item{text-align:center;width:70px;flex:none}
+  .hl .c{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--panel);
+    display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:7px;line-height:1}
+  .hl .c .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:"Space Grotesk",sans-serif}
+  .hl .lab{font-size:12px;color:var(--txt)}
+
+  /* business action buttons */
+  .actions{display:flex;gap:8px;padding:10px 20px 4px}
+  .actions a{flex:1;text-align:center;padding:8px 0;border-radius:9px;background:#1c1c20;color:var(--txt);font-size:13px;font-weight:600}
+
+  /* tabs */
+  .tabs{display:flex;border-top:1px solid var(--line)}
+  .tabs .t{flex:1;text-align:center;padding:12px 0;font-size:22px;color:#54545c}
+  .tabs .t.on{color:var(--txt);border-top:1px solid var(--txt);margin-top:-1px}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+  .post{position:relative;aspect-ratio:1/1;overflow:hidden;background:#000}
+  .post img{width:100%;height:100%;object-fit:cover;display:block}
+  .post .corner{position:absolute;top:8px;right:8px;color:#fff;font-size:16px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+  /* text posts */
+  .tp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px}
+  .tp.dark{background:radial-gradient(circle at 50% 20%,#15151b,#08080a)}
+  .tp.grad{background:var(--grad)}
+  .tp .kx{font-family:"Space Grotesk",sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .tp.grad .kx{color:#1a0a14}
+  .tp .big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:30px;line-height:1;letter-spacing:-.01em}
+  .tp.grad .big{color:#0a0a0c}
+  .tp .gtxt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tp .sm{font-size:11px;color:var(--muted);margin-top:8px;font-weight:300}
+  .tp.grad .sm{color:#20101a}
+
+  /* bottom nav */
+  .nav{display:flex;justify-content:space-around;padding:14px 0 16px;border-top:1px solid var(--line);font-size:23px;color:var(--txt);margin-top:2px}
+  .nav .me{width:24px;height:24px;border-radius:50%;background:var(--grad);border:1.5px solid #fff}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="tbar">
+    <div class="handle">lunar30 <span class="verified">✓</span></div>
+    <div class="ic"><span>＋</span><span class="badge">♡</span><span>☰</span></div>
+  </div>
+
+  <div class="head">
+    <div class="ring"><img src="moon.jpg" alt="LUNAR 30"></div>
+    <div class="stats">
+      <div><b>30</b><span>posts</span></div>
+      <div><b>48.2k</b><span>followers</span></div>
+      <div><b>11</b><span>following</span></div>
+    </div>
+  </div>
+
+  <div class="bio">
+    <div class="name">LUNAR 30 · Festival of the Future</div>
+    <div class="cat">Music &amp; Arts Festival</div>
+    <div>Noise · generative light · a deconstructed cosmos.<br>
+    Three days where the desert wears the face of the moon.<br>
+    📍 Ramon Crater · Nov 12–14, 2031 · 18+</div>
+    <div class="link">↗ lunar30.fest/tickets</div>
+  </div>
+
+  <div class="btns">
+    <a class="follow">Follow</a>
+    <a class="msg">Message</a>
+    <a class="more">▾</a>
+  </div>
+
+  <div class="actions">
+    <a>Tickets</a>
+    <a>Email</a>
+    <a>Directions</a>
+  </div>
+
+  <div class="hl">
+    <div class="item"><div class="c"><span class="g">♪</span></div><div class="lab">Lineup</div></div>
+    <div class="item"><div class="c"><span class="g">✦</span></div><div class="lab">Tickets</div></div>
+    <div class="item"><div class="c"><span class="g">◉</span></div><div class="lab">Bass</div></div>
+    <div class="item"><div class="c"><span class="g">☾</span></div><div class="lab">Moon</div></div>
+    <div class="item"><div class="c"><span class="g">✺</span></div><div class="lab">After</div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="t on">▦</div>
+    <div class="t">▷</div>
+    <div class="t">👤</div>
+  </div>
+
+  <div class="grid">
+    <div class="post"><div class="tp grad"><div class="kx">Nov 12–14 · 2031</div><div class="big">LINE<br>UP</div><div class="sm">tap to meet the artists</div></div></div>
+    <div class="post"><img src="LUNAR30_poster4.png" alt=""><div class="corner">▣</div></div>
+    <div class="post"><img src="LUNAR30_web_hero.png" alt=""><div class="corner">▷</div></div>
+
+    <div class="post"><img src="LUNAR30_poster2.png" alt=""></div>
+    <div class="post"><div class="tp dark"><div class="kx">Frequencies</div><div class="big gtxt">BUILT<br>FROM<br>THE<br>BASS</div></div></div>
+    <div class="post"><img src="LUNAR30_poster_bass.png" alt=""><div class="corner">▷</div></div>
+
+    <div class="post"><div class="tp dark"><div class="kx">Location</div><div class="big">RAMON<br>CRATER</div><div class="sm">Mitzpe Ramon · Negev</div></div></div>
+    <div class="post"><img src="LUNAR30_ticket.png" alt="" style="object-position:right"><div class="corner">▣</div></div>
+    <div class="post"><div class="tp dark"><div class="kx">Countdown</div><div class="big">T-<span class="gtxt">03</span><br>DAYS</div><div class="sm">gates 18:00</div></div></div>
+
+    <div class="post"><div class="tp dark"><div class="kx">Artist</div><div class="big">NOA<br>RECKEL</div><div class="sm">satellite soundscapes</div></div></div>
+    <div class="post"><img src="LUNAR30_poster3.png" alt=""></div>
+    <div class="post"><div class="tp grad"><div class="kx">See you there</div><div class="big">@LUNAR<br>30</div><div class="sm">deconstruct the cosmos</div></div></div>
+  </div>
+
+  <div class="nav"><span>⌂</span><span>⌕</span><span>＋</span><span>▷</span><span class="me"></span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LUNAR 30 — Brand Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080A; --bg-soft:#0E0E12; --txt:#F5F5F7; --muted:#8A8A95;
+    --line:rgba(245,245,247,.14);
+    --orange:#FF5A1F; --blue:#2E6BFF; --cyan:#16E0E0; --magenta:#FF2BD6;
+    --grad:linear-gradient(90deg,#FF5A1F 0%,#FF2BD6 50%,#2E6BFF 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:13.333in 7.5in;margin:0}
+  html,body{background:#000;color:var(--txt);font-family:"Inter",sans-serif}
+
+  .page{
+    position:relative;width:13.333in;height:7.5in;overflow:hidden;
+    background:var(--bg);page-break-after:always;break-after:page;
+    padding:15mm 30mm;display:flex;flex-direction:column;
+  }
+  .page:last-child{page-break-after:auto}
+  /* faint grain via radial dots */
+  .page::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.10), transparent 60%),
+      radial-gradient(1px 1px at 70% 12%, rgba(255,255,255,.07), transparent 60%),
+      radial-gradient(1px 1px at 85% 65%, rgba(255,255,255,.08), transparent 60%),
+      radial-gradient(1px 1px at 35% 80%, rgba(255,255,255,.06), transparent 60%),
+      radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,.05), transparent 60%);
+  }
+  .page > *{position:relative;z-index:1}
+
+  .mono{font-family:"Space Grotesk",sans-serif}
+  .eyebrow{
+    font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:30px;height:2px;background:var(--grad)}
+  h1.sec{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:34px;line-height:1.04;letter-spacing:-.01em;margin-bottom:6px}
+  .sec-sub{color:var(--muted);font-size:14px;font-weight:300;margin-bottom:30px;max-width:130mm}
+  .gradtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* footer */
+  .foot{position:absolute;left:30mm;right:30mm;bottom:9mm;display:flex;justify-content:space-between;
+    font-family:"Space Grotesk",sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .foot .dot{width:7px;height:7px;border-radius:50%;background:var(--grad);display:inline-block;vertical-align:middle;margin-right:7px}
+
+  /* ---------- COVER ---------- */
+  .cover{justify-content:center;align-items:flex-start}
+  .cover .kicker{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.4em;color:var(--muted);text-transform:uppercase;margin-bottom:34px}
+  .cover .logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:96px;line-height:.92;letter-spacing:-.02em;position:relative}
+  .cover .logo .l2{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cover .tagline{font-size:18px;font-weight:300;color:#C9C9D2;margin-top:30px;max-width:120mm;line-height:1.5}
+  .cover .tagline b{color:var(--txt);font-weight:700}
+  .cover .bkmark{margin-top:54px;font-family:"Space Grotesk",sans-serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--txt);
+    border:1px solid var(--line);border-radius:40px;padding:11px 22px;display:inline-block}
+  .cover .meta{margin-top:38px;display:flex;gap:34px;font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+  .cover .meta b{display:block;color:var(--txt);font-size:13px;letter-spacing:.06em;margin-top:4px;font-weight:500}
+  .glitchwrap{position:absolute;top:0;right:0;width:90mm;height:100%;opacity:.5;
+    background:repeating-linear-gradient(0deg, rgba(22,224,224,.05) 0 2px, transparent 2px 9px);mix-blend-mode:screen}
+
+  /* ---------- CONTENTS ---------- */
+  .toc{list-style:none;margin-top:6px}
+  .toc li{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .toc .n{font-family:"Space Grotesk",sans-serif;color:var(--cyan);font-size:13px;width:34px}
+  .toc .t{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:19px;flex:1}
+  .toc .p{font-family:"Space Grotesk",sans-serif;color:var(--muted);font-size:13px}
+
+  /* ---------- CONCEPT ---------- */
+  .lead{font-size:19px;line-height:1.55;font-weight:300;color:#D6D6DD;max-width:140mm}
+  .lead b{color:var(--txt);font-weight:700}
+  .question{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin:26px 0;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:135mm}
+  .factgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+  .fact{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg-soft)}
+  .fact .k{font-family:"Space Grotesk",sans-serif;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+  .fact .v{font-size:15px;font-weight:400;color:var(--txt);line-height:1.4}
+  .fact .v small{display:block;color:var(--muted);font-size:13px;font-weight:300;margin-top:3px}
+
+  /* ---------- LOGO ---------- */
+  .logobox{border:1px solid var(--line);border-radius:18px;background:var(--bg-soft);padding:46px;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+  .logobox .mark{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:62px;letter-spacing:-.02em;position:relative}
+  .logobox .mark .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .mini{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg-soft);min-height:96px;display:flex;align-items:center;justify-content:center}
+  .mini.invert{background:var(--txt)}
+  .mini.invert .mk{color:#08080A}
+  .mini .mk{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:30px;letter-spacing:-.01em}
+  .mini .mono-lock{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:30px;letter-spacing:-.01em;color:var(--txt)}
+  .caption{font-size:11px;color:var(--muted);text-align:center;margin-top:9px;font-family:"Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .rule{font-size:13px;color:#C9C9D2;padding:12px 16px;border-radius:10px;border:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;line-height:1.35}
+  .rule.do{border-color:rgba(22,224,224,.4)}
+  .rule.dont{border-color:rgba(255,43,214,.4)}
+  .rule .tag{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:12px}
+  .rule.do .tag{color:var(--cyan)} .rule.dont .tag{color:var(--magenta)}
+
+  /* ---------- COLOR ---------- */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .sw{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .sw .chip{height:78px}
+  .sw .info{padding:13px 16px;background:var(--bg-soft);display:flex;justify-content:space-between;align-items:baseline}
+  .sw .nm{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:14px}
+  .sw .hex{font-family:"Space Grotesk",sans-serif;font-size:12px;color:var(--muted);letter-spacing:.05em}
+  .gradbar{height:64px;border-radius:14px;background:var(--grad);margin-top:18px;border:1px solid var(--line)}
+  .gradcap{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+  /* ---------- TYPE ---------- */
+  .typecard{border:1px solid var(--line);border-radius:16px;background:var(--bg-soft);padding:26px 28px;margin-bottom:16px}
+  .typecard .lbl{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+  .typecard .fam{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:24px;margin-bottom:4px}
+  .typecard .role{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .specimen-sg{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:46px;letter-spacing:-.01em;line-height:1}
+  .glyphs{font-family:"Space Grotesk",sans-serif;color:var(--muted);font-size:15px;margin-top:12px;letter-spacing:.04em}
+  .specimen-in{font-family:"Inter",sans-serif;font-weight:300;font-size:17px;line-height:1.5;color:#D6D6DD}
+  .wts{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+  .wts span{font-family:"Inter",sans-serif;font-size:14px;color:var(--muted)}
+
+  /* ---------- TOOLKIT ---------- */
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+  .tool{border:1px solid var(--line);border-radius:14px;background:var(--bg-soft);padding:18px 20px}
+  .tool .tnum{font-family:"Space Grotesk",sans-serif;font-size:12px;color:var(--cyan);letter-spacing:.1em}
+  .tool .tname{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;margin:6px 0 7px}
+  .tool .tdesc{font-size:12.5px;color:var(--muted);font-weight:300;line-height:1.45}
+  .tool .swrow{display:flex;gap:6px;margin-top:12px}
+  .tool .swrow i{width:18px;height:18px;border-radius:5px;display:block}
+
+  /* ---------- POSTERS / APPS ---------- */
+  .gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:4px}
+  .gallery figure{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+  .gallery img{width:100%;display:block;height:118mm;object-fit:contain;background:#000}
+  .gallery figcaption{font-family:"Space Grotesk",sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:9px 12px}
+  .apps{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:4px}
+  .app{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg-soft)}
+  .app img{width:100%;display:block}
+  .app .ac{padding:14px 18px}
+  .app .ac h4{font-family:"Space Grotesk",sans-serif;font-size:15px;font-weight:700;margin-bottom:4px}
+  .app .ac p{font-size:12.5px;color:var(--muted);font-weight:300;line-height:1.4}
+  /* featured single-application slide */
+  .feature{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:center;margin-top:8px;flex:1}
+  .feature .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
+  .feature .shot img{width:100%;display:block}
+  .feature .notes h4{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:700;margin-bottom:8px}
+  .feature .notes .nlead{font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.5;margin-bottom:16px}
+  .feature .notes ul{list-style:none}
+  .feature .notes li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:#C9C9D2;line-height:1.4}
+  .feature .notes li b{color:var(--cyan);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:12px;min-width:16px}
+
+  /* ---------- BACK ---------- */
+  .back{justify-content:center;align-items:flex-start}
+  .back .big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:54px;line-height:1;letter-spacing:-.02em}
+  .back .big .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .marquee{margin-top:40px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;line-height:2}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="glitchwrap"></div>
+  <div class="kicker">Festival of the Future · Brand Book v1.0</div>
+  <div class="logo">LUNAR<span class="l2">30</span></div>
+  <div class="tagline">Three days where the desert <b>wears the face of the moon.</b> A festival of noise, generative light and a deconstructed cosmos.</div>
+  <div class="bkmark">Visual Identity System</div>
+  <div class="meta">
+    <div>WHERE<b>Ramon Crater · Negev</b></div>
+    <div>WHEN<b>Nov 12–14, 2031</b></div>
+    <div>SCALE<b>3 days / 6 artists</b></div>
+  </div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>01</span></div>
+</section>
+
+<!-- 2. CONTENTS -->
+<section class="page">
+  <div class="eyebrow">Contents</div>
+  <h1 class="sec">What's inside.</h1>
+  <div class="sec-sub">The complete visual language of LUNAR 30 — from the idea to every applied surface.</div>
+  <ul class="toc">
+    <li><span class="n">01</span><span class="t">The Festival — concept &amp; identity</span><span class="p">p.03</span></li>
+    <li><span class="n">02</span><span class="t">Logo &amp; Wordmark</span><span class="p">p.04</span></li>
+    <li><span class="n">03</span><span class="t">Color System</span><span class="p">p.05</span></li>
+    <li><span class="n">04</span><span class="t">Typography</span><span class="p">p.06</span></li>
+    <li><span class="n">05</span><span class="t">Generative Toolkit (P5.js)</span><span class="p">p.07</span></li>
+    <li><span class="n">06</span><span class="t">Posters</span><span class="p">p.08</span></li>
+    <li><span class="n">07</span><span class="t">Application — the ticket</span><span class="p">p.09</span></li>
+    <li><span class="n">08</span><span class="t">Application — the website</span><span class="p">p.10</span></li>
+    <li><span class="n">09</span><span class="t">Application — social</span><span class="p">p.11</span></li>
+  </ul>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>02</span></div>
+</section>
+
+<!-- 3. CONCEPT / IDENTITY -->
+<section class="page">
+  <div class="eyebrow">01 — The Festival</div>
+  <h1 class="sec">The future, <span class="gradtext">beautifully broken.</span></h1>
+  <div class="sec-sub">Identity, audience and the reason this festival exists right now.</div>
+  <p class="lead"><b>LUNAR 30</b> takes the sterile imagery of space agencies — logos, sky maps, launch broadcasts — tears it apart and reassembles it into a single texture of noise, gradient and glitch. Between conspiracy parties under an open sky and architectural-scale generative light, it asks one question:</p>
+  <div class="question">What happens when the machine starts to dream?</div>
+  <div class="factgrid">
+    <div class="fact"><div class="k">Event type</div><div class="v">3-day immersive festival<small>Electronic music, generative light &amp; digital art</small></div></div>
+    <div class="fact"><div class="k">Audience</div><div class="v">18+ creative crowd<small>Lovers of rave culture, design, code &amp; generative art</small></div></div>
+    <div class="fact"><div class="k">Location</div><div class="v">Ramon Crater<small>Mitzpe Ramon, the Negev desert</small></div></div>
+    <div class="fact"><div class="k">Why now</div><div class="v">The machines are dreaming<small>In an age of generative AI, LUNAR 30 turns the glitch into the headline act</small></div></div>
+  </div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>03</span></div>
+</section>
+
+<!-- 4. LOGO -->
+<section class="page">
+  <div class="eyebrow">02 — Logo</div>
+  <h1 class="sec">The wordmark.</h1>
+  <div class="sec-sub">Space Grotesk Bold, set tight. "30" carries the brand gradient — the number is the moon, the festival's 30th edition under a fake sky.</div>
+  <div class="logobox"><div class="mark">LUNAR <span class="g">30</span></div></div>
+  <div class="two">
+    <div><div class="mini"><span class="mk">LUNAR <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">30</span></span></div><div class="caption">Primary · on void black</div></div>
+    <div><div class="mini invert"><span class="mk">LUNAR 30</span></div><div class="caption">Mono · on light</div></div>
+  </div>
+  <div class="rules">
+    <div class="rule do"><span class="tag">DO</span><span>Keep clear space of at least the cap-height of "L" on every side.</span></div>
+    <div class="rule do"><span class="tag">DO</span><span>Let the RGB channel-split glitch animate the mark in motion / on screen.</span></div>
+    <div class="rule dont"><span class="tag">DON'T</span><span>Re-space, outline, or set the wordmark in any other typeface.</span></div>
+    <div class="rule dont"><span class="tag">DON'T</span><span>Recolor "30" outside the orange→magenta→blue gradient.</span></div>
+  </div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>04</span></div>
+</section>
+
+<!-- 5. COLOR -->
+<section class="page">
+  <div class="eyebrow">03 — Color</div>
+  <h1 class="sec">A signal in the dark.</h1>
+  <div class="sec-sub">A void-black base lets four electric signal colors glow like a screen in the desert night.</div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#08080A"></div><div class="info"><span class="nm">Void Black</span><span class="hex">#08080A</span></div></div>
+    <div class="sw"><div class="chip" style="background:#0E0E12"></div><div class="info"><span class="nm">Soft Black</span><span class="hex">#0E0E12</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FF5A1F"></div><div class="info"><span class="nm">Signal Orange</span><span class="hex">#FF5A1F</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FF2BD6"></div><div class="info"><span class="nm">Magenta Pulse</span><span class="hex">#FF2BD6</span></div></div>
+    <div class="sw"><div class="chip" style="background:#2E6BFF"></div><div class="info"><span class="nm">Deep Blue</span><span class="hex">#2E6BFF</span></div></div>
+    <div class="sw"><div class="chip" style="background:#16E0E0"></div><div class="info"><span class="nm">Cyan Static</span><span class="hex">#16E0E0</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F5F5F7"></div><div class="info"><span class="nm">Off White</span><span class="hex">#F5F5F7</span></div></div>
+    <div class="sw"><div class="chip" style="background:#8A8A95"></div><div class="info"><span class="nm">Muted Grey</span><span class="hex">#8A8A95</span></div></div>
+  </div>
+  <div class="gradbar"></div>
+  <div class="gradcap">Brand gradient · #FF5A1F → #FF2BD6 → #2E6BFF · used on "30", links &amp; key accents</div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>05</span></div>
+</section>
+
+<!-- 6. TYPOGRAPHY -->
+<section class="page">
+  <div class="eyebrow">04 — Typography</div>
+  <h1 class="sec">Two voices.</h1>
+  <div class="sec-sub">A geometric display face for the loud moments, a neutral grotesque for everything you actually read.</div>
+  <div class="typecard">
+    <div class="lbl">Display / Headlines / UI labels</div>
+    <div class="fam">Space Grotesk</div>
+    <div class="role">Weights 500 &amp; 700 · tight tracking on titles, wide tracking on eyebrows</div>
+    <div class="specimen-sg">Deconstruct the cosmos</div>
+    <div class="glyphs">AaBbCc 0123456789 — LUNAR 30</div>
+  </div>
+  <div class="typecard">
+    <div class="lbl">Body / Long-form</div>
+    <div class="fam" style="font-family:'Inter',sans-serif">Inter</div>
+    <div class="role">Weights 300 / 400 / 500 / 700 · 300 for leads, 400 for body</div>
+    <div class="specimen-in">A festival of noise, generative light and a deconstructed cosmos — three days where the desert wears the face of the moon.</div>
+    <div class="wts"><span>Light 300</span><span>Regular 400</span><span style="font-weight:500">Medium 500</span><span style="font-weight:700">Bold 700</span></div>
+  </div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>06</span></div>
+</section>
+
+<!-- 7. GENERATIVE TOOLKIT -->
+<section class="page">
+  <div class="eyebrow">05 — Generative Toolkit</div>
+  <h1 class="sec">Six machines that <span class="gradtext">dream.</span></h1>
+  <div class="sec-sub">The visual language isn't drawn — it's generated. Six standalone P5.js sketches produce every texture, title and motion in the system. All run on the same brand palette.</div>
+  <div class="tools">
+    <div class="tool"><div class="tnum">01</div><div class="tname">Title Glitch</div><div class="tdesc">The hero wordmark — "LUNAR 30" with an RGB channel-split glitch over a live starfield. Reacts to the cursor.</div><div class="swrow"><i style="background:#16E0E0"></i><i style="background:#FF2BD6"></i><i style="background:#F5F5F7"></i></div></div>
+    <div class="tool"><div class="tnum">02</div><div class="tname">Eclipse</div><div class="tdesc">A generative total eclipse: warm→cool corona, radial rays and an orbiting diamond-ring flare.</div><div class="swrow"><i style="background:#FF5A1F"></i><i style="background:#2E6BFF"></i></div></div>
+    <div class="tool"><div class="tnum">03</div><div class="tname">Warp Tunnel</div><div class="tdesc">A light-streak warp tunnel accelerating toward a vanishing point. Used as the section divider band.</div><div class="swrow"><i style="background:#16E0E0"></i><i style="background:#2E6BFF"></i></div></div>
+    <div class="tool"><div class="tnum">04</div><div class="tname">Bass Burst</div><div class="tdesc">Radial fans of concentric arcs pulsing to a synthetic ~124 BPM kick — the "frequencies" of the festival.</div><div class="swrow"><i style="background:#FF5A1F"></i><i style="background:#FF2BD6"></i></div></div>
+    <div class="tool"><div class="tnum">05</div><div class="tname">Pixel-Stretch Moon</div><div class="tdesc">A real moon photograph torn into sharp horizontal pixel bars — the cosmos, deconstructed.</div><div class="swrow"><i style="background:#F5F5F7"></i><i style="background:#8A8A95"></i></div></div>
+    <div class="tool"><div class="tnum">06</div><div class="tname">Moon Phase</div><div class="tdesc">A moon waxing new→full, driven by scroll position — the festival's progress indicator.</div><div class="swrow"><i style="background:#F5F5F7"></i><i style="background:#08080A"></i></div></div>
+  </div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>07</span></div>
+</section>
+
+<!-- 8. POSTERS -->
+<section class="page">
+  <div class="eyebrow">06 — Posters</div>
+  <h1 class="sec">One system, many skies.</h1>
+  <div class="sec-sub">Each poster is a frame from a living sketch — the generative toolkit applied across formats.</div>
+  <div class="gallery">
+    <figure><img src="LUNAR30_poster4.png" alt="Poster — datamosh glitch"><figcaption>Datamosh Glitch</figcaption></figure>
+    <figure><img src="LUNAR30_poster2.png" alt="Poster — pixel-stretch moon"><figcaption>Pixel-Stretch Moon</figcaption></figure>
+    <figure><img src="LUNAR30_poster_bass.png" alt="Poster — bass burst"><figcaption>Bass Burst</figcaption></figure>
+  </div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>08</span></div>
+</section>
+
+<!-- 9. APPLICATION — TICKET -->
+<section class="page">
+  <div class="eyebrow">07 — Applications</div>
+  <h1 class="sec">Your pass to <span class="gradtext">the crater.</span></h1>
+  <div class="sec-sub">The entry ticket — the extra brand artefact, carrying the full generative DNA into the hand.</div>
+  <div class="feature">
+    <div class="shot"><img src="LUNAR30_ticket.png" alt="LUNAR 30 entry ticket"></div>
+    <div class="notes">
+      <h4>Entry ticket</h4>
+      <div class="nlead">A landscape pass split by a perforated tear-line — the stub stays with the crew at the gate.</div>
+      <ul>
+        <li><b>01</b><span>Glitch "LUNAR 30" wordmark, left-aligned</span></li>
+        <li><b>02</b><span>A deconstructing pixel-stretch moon at the centre</span></li>
+        <li><b>03</b><span>Tear-off QR stub on the right for entry scanning</span></li>
+        <li><b>04</b><span>Void-black stock with the brand gradient as the only accent</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>09</span></div>
+</section>
+
+<!-- 10. APPLICATION — WEB -->
+<section class="page">
+  <div class="eyebrow">08 — Applications</div>
+  <h1 class="sec">The live one-pager.</h1>
+  <div class="sec-sub">The festival site — where the brand stops being a picture and starts to move.</div>
+  <div class="feature">
+    <div class="shot"><img src="LUNAR30_web_hero.png" alt="LUNAR 30 website hero"></div>
+    <div class="notes">
+      <h4>Festival website</h4>
+      <div class="nlead">Built in HTML / CSS / JS with five live P5.js sketches — the same toolkit, now interactive.</div>
+      <ul>
+        <li><b>01</b><span>Live RGB-glitch hero title over a starfield</span></li>
+        <li><b>02</b><span>Lineup, schedule, info &amp; a live ticket-registration flow</span></li>
+        <li><b>03</b><span>A scroll-driven moon-phase progress indicator</span></li>
+        <li><b>04</b><span>Deployed live — one link, fully self-contained</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>10</span></div>
+</section>
+
+<!-- 11. APPLICATION — SOCIAL -->
+<section class="page">
+  <div class="eyebrow">09 — Applications</div>
+  <h1 class="sec">Living in <span class="gradtext">the feed.</span></h1>
+  <div class="sec-sub">The brand on social — where the generative system becomes a scrollable identity.</div>
+  <div class="feature" style="grid-template-columns:0.85fr 1.15fr">
+    <div class="shot" style="background:#000;padding:0"><img src="LUNAR30_instagram.png" alt="LUNAR 30 Instagram profile" style="height:132mm;width:auto;margin:auto"></div>
+    <div class="notes">
+      <h4>Instagram profile</h4>
+      <div class="nlead">A complete @lunar30 presence — the visual system carried into a real social surface.</div>
+      <ul>
+        <li><b>01</b><span>Waxing-moon avatar inside the brand-gradient ring</span></li>
+        <li><b>02</b><span>Story highlights: lineup, tickets, bass, moon, after</span></li>
+        <li><b>03</b><span>A 12-post grid mixing posters, reels &amp; type-only drops</span></li>
+        <li><b>04</b><span>Every tile reuses the same six generative tools</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book</span><span>11</span></div>
+</section>
+
+<!-- 10. BACK -->
+<section class="page back">
+  <div class="big">DANCE UNDER<br>A <span class="g">FAKE MOON.</span></div>
+  <div class="marquee">DECONSTRUCT THE COSMOS · GENERATE THE SKY · DECONSTRUCT THE COSMOS · GENERATE THE SKY ·</div>
+  <div class="foot"><span><span class="dot"></span>LUNAR 30 — Brand Book v1.0</span><span>Design: Eden · Generative Design 2026 · Fictional festival</span></div>
+</section>
+
+</body>
+</html>

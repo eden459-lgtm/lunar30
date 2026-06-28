@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LUNAR 30 — Glitch Type Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+<style>
+  :root{ --orange:#FF5A1F; --magenta:#FF2BD6; --blue:#2E6BFF; --cyan:#16E0E0; --txt:#F5F5F7; --muted:#9a9aa6;
+    --grad:linear-gradient(90deg,#FF5A1F,#FF2BD6,#2E6BFF); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#050507;
+    font-family:"Inter",sans-serif;color:var(--txt);padding:18px}
+  .poster{position:relative;container-type:size;width:min(94vw, 66vh);aspect-ratio:1080/1527;
+    background:radial-gradient(120% 80% at 50% 38%, #12182e 0%, #0a0d18 48%, #050506 100%);
+    border:1px solid rgba(245,245,247,.10);border-radius:6px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+
+  /* repeated-text wall (slowly drifting) */
+  .wall{position:absolute;inset:-12% -2%;z-index:0;overflow:hidden;opacity:.05;pointer-events:none;
+    font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:5.2cqw;line-height:1.85;letter-spacing:.14em;
+    color:#fff;text-transform:uppercase;word-break:break-word;animation:drift 34s linear infinite}
+  @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-12cqh)}}
+
+  #pc{position:absolute;inset:0;z-index:1}
+  .fx{position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:repeating-linear-gradient(rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+    box-shadow:inset 0 0 26cqw 6cqw rgba(5,6,12,.7)}
+  .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .content{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;
+    padding:6.5cqh 6.5cqw}
+  .kicker{text-align:center;font-family:"Space Grotesk",sans-serif;font-size:2.5cqw;letter-spacing:.42em;
+    text-transform:uppercase;color:var(--muted)}
+  .spacer{flex:1}
+  .lower{display:flex;flex-direction:column;gap:2.8cqh}
+  .tagline{text-align:center;font-size:3cqw;font-weight:300;color:#d8d8e2;line-height:1.45;padding-inline:5cqw}
+  .tagline b{color:#fff;font-weight:700}
+  .lineup{text-align:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:2.9cqw;line-height:1.55;color:#ececf2}
+  .lineup .sep{color:var(--orange);padding:0 1cqw}
+  .rule{height:1px;background:rgba(245,245,247,.14)}
+  .meta{display:flex;justify-content:space-between;gap:3cqw;font-size:2.5cqw;text-align:left}
+  .meta .h{font-family:"Space Grotesk",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-size:2.1cqw;margin-bottom:.7cqh}
+  .meta .v{color:#d6d6de;font-weight:500;line-height:1.4}
+  .meta .right{text-align:right}
+  .foot{display:flex;justify-content:space-between;align-items:center;
+    font-family:"Space Grotesk",sans-serif;font-size:2.4cqw;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+  .foot .b{display:inline-flex;align-items:center;gap:1.4cqw}
+  .foot .dot{width:1.2cqw;height:1.2cqw;border-radius:50%;background:var(--grad)}
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="wall" id="wall"></div>
+    <div id="pc"></div>
+    <div class="fx"></div>
+    <div class="grain"></div>
+    <div class="content">
+      <div class="kicker">Festival of the Future</div>
+      <div class="spacer"></div>
+      <div class="lower">
+        <div class="tagline">Three days where the desert <b>wears the face of the moon</b>.</div>
+        <div class="lineup">
+          Noa Reckel<span class="sep">·</span>Daniel Vacuum<span class="sep">·</span>Studio Halo<br>
+          Maya Zhitomir<span class="sep">·</span>Omer Kesem<span class="sep">·</span>THE ECHOES
+        </div>
+        <div class="rule"></div>
+        <div class="meta">
+          <div class="col"><div class="h">When · Where</div><div class="v">Nov 12–14, 2031<br>Ramon Crater · Negev · 18+</div></div>
+          <div class="col right"><div class="h">Tickets</div><div class="v">3-day · day pass · camping<br>lunar30.fest</div></div>
+        </div>
+        <div class="foot"><span class="b"><span class="dot"></span>LUNAR 30</span><span>@lunar30</span></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* fill the text wall */
+(function(){ const wall=document.getElementById("wall");
+  wall.textContent=("LUNAR 30 · FESTIVAL OF THE FUTURE · ").repeat(120); })();
+
+/* live sliced / datamosh glitch wordmark — the "special" part */
+const sketch = (p) => {
+  let host,w,h,chR,chG,chB,glitch=0;
+  function makeChannel(color){
+    const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+    const x=cv.getContext("2d");
+    x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";
+    const cy=h*0.40;
+    let f=w*0.235; x.font=`700 ${f}px "Space Grotesk","Arial Black",sans-serif`;
+    let w1=x.measureText("LUNAR").width; if(w1>w*0.86) f*=w*0.86/w1;
+    x.font=`700 ${f}px "Space Grotesk","Arial Black",sans-serif`;   // 30 uses the same size as LUNAR
+    x.fillText("LUNAR", w/2, cy - f*0.56);
+    x.fillText("30",    w/2, cy + f*0.56);
+    x.globalCompositeOperation="source-in";x.fillStyle=color;x.fillRect(0,0,w,h);
+    return cv;
+  }
+  function build(){ w=host.offsetWidth;h=host.offsetHeight;
+    if(p.width!==w||p.height!==h) p.resizeCanvas(w,h);
+    chR=makeChannel("#ff1c3d");chG=makeChannel("#16E0E0");chB=makeChannel("#2E6BFF"); }
+  p.setup=()=>{host=document.getElementById("pc");w=host.offsetWidth;h=host.offsetHeight;p.pixelDensity(Math.min(window.devicePixelRatio||1,2));
+    p.createCanvas(w,h).parent(host); build();
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(build);
+    setTimeout(build,600); p.frameRate(30);};
+  p.draw=()=>{
+    const ctx=p.drawingContext; p.clear(); ctx.globalCompositeOperation="lighter";
+    // glitch-burst envelope: mostly calm, with sudden jolts where the whole title jumps & tears
+    if(p.random()<0.05) glitch=p.random(0.55,1);
+    glitch*=0.8; const G=glitch;
+    const amp=w*0.005 + G*w*0.022 + Math.sin(p.frameCount*0.05)*w*0.003;
+    const gx=(p.noise(99,p.frameCount*0.3)-0.5)*w*0.012 + (G>0.35 ? p.random(-1,1)*w*0.025*G : 0); // whole-title jump
+    const gy=(G>0.45 ? p.random(-1,1)*h*0.012*G : 0);
+    const bands=40, bh=h/bands, t=p.frameCount*0.045;
+    for(let i=0;i<bands;i++){
+      const by=i*bh;
+      let xo=gx+(p.noise(i*0.28,t)-0.5)*w*(0.022+G*0.06);             // shear, stronger while glitching
+      if(p.random()<0.03+G*0.4) xo+=p.random(-1,1)*(w*0.02+G*w*0.13); // hard slips/tears
+      ctx.drawImage(chR,0,by,w,bh, xo-amp, by+gy, w,bh);
+      ctx.drawImage(chG,0,by,w,bh, xo,     by+gy, w,bh);
+      ctx.drawImage(chB,0,by,w,bh, xo+amp, by+gy, w,bh);
+    }
+  };
+  p.windowResized=()=>{ build(); };
+};
+new p5(sketch);
+</script>
+</body>
+</html>
